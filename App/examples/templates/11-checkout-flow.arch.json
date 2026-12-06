@@ -1,0 +1,24 @@
+{
+  "title": "Checkout Flow",
+  "subtitle": "Orders are accepted synchronously; payments settle asynchronously",
+  "direction": "RIGHT",
+  "theme": "archgen-white",
+  "groups": [
+    { "id": "backend", "label": "Backend", "icon": "aws:vpc" }
+  ],
+  "nodes": [
+    { "id": "app", "label": "Web App", "sublabel": "React", "icon": "generic:client" },
+    { "id": "api", "label": "API Gateway", "sublabel": "REST", "icon": "aws:api-gateway", "groupId": "backend", "badge": "Rate Limited" },
+    { "id": "orders", "label": "Orders Service", "sublabel": "Node.js", "icon": "aws:lambda", "groupId": "backend" },
+    { "id": "db", "label": "Orders DB", "sublabel": "DynamoDB", "icon": "aws:dynamodb", "groupId": "backend" },
+    { "id": "queue", "label": "Payments Queue", "sublabel": "FIFO + DLQ", "icon": "aws:sqs", "groupId": "backend" },
+    { "id": "worker", "label": "Payment Worker", "sublabel": "Idempotent", "icon": "aws:lambda", "groupId": "backend", "badge": "Retries x3" }
+  ],
+  "edges": [
+    { "from": "app", "to": "api", "label": "HTTPS" },
+    { "from": "api", "to": "orders", "label": "Invoke" },
+    { "from": "orders", "to": "db", "label": "Save order" },
+    { "from": "orders", "to": "queue", "label": "Enqueue", "style": "dashed" },
+    { "from": "queue", "to": "worker", "label": "Trigger" }
+  ]
+}

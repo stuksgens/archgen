@@ -1,0 +1,99 @@
+# ==============================================================================
+# Private / Internal Workspace Files
+# ==============================================================================
+Intern/
+/Doc/
+/doc/
+specs/
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md
+.cursor/
+.cursorrules
+.windsurfrules
+docs_opticontext/
+.opticontext/
+AI_CONTEXT.md
+manage_repo.bat
+
+# ArchGen local history (generated data; custom themes in .archgen/themes may be versioned)
+.archgen/history/
+
+# Public tool documentation lives in `.doc/` and MUST be tracked
+!.doc/
+!.doc/**
+
+# ==============================================================================
+# Dependencies & Package Managers
+# ==============================================================================
+node_modules/
+.pnp
+.pnp.*
+.bun-cache/
+
+# ==============================================================================
+# Build Outputs & Compiled Binaries
+# ==============================================================================
+dist/
+build/
+out/
+# Rendered example gallery is documentation and MUST be tracked
+!App/examples/out/
+!App/examples/out/**
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+*.tsbuildinfo
+
+# ==============================================================================
+# Environment & Secrets
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+credentials.json
+
+# ==============================================================================
+# Logs, Coverage & Temp Files
+# ==============================================================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
+.nyc_output/
+tmp/
+temp/
+*.tmp
+*.bak
+
+# ==============================================================================
+# Editors & IDEs
+# ==============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==============================================================================
+# OS Generated Files
+# ==============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+

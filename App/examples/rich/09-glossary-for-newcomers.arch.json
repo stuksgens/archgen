@@ -1,0 +1,102 @@
+{
+  "title": "Glossary for newcomers",
+  "subtitle": "The glossary panel explains the jargon; the AI (or you) writes the meanings, ArchGen only draws them",
+  "direction": "horizontal",
+  "theme": "archgen-white",
+  "nodes": [
+    {
+      "id": "gw",
+      "label": "API Gateway",
+      "icon": "aws:api-gateway",
+      "badge": "PCI",
+      "values": [
+        {
+          "label": "p99",
+          "value": "180 ms"
+        },
+        {
+          "label": "rps",
+          "value": "4.2k"
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "label": "Orders",
+      "icon": "aws:ecs",
+      "values": [
+        {
+          "label": "SLO",
+          "value": "99.95%"
+        },
+        {
+          "label": "retries",
+          "value": "2.3%"
+        }
+      ]
+    },
+    {
+      "id": "queue",
+      "label": "Order queue",
+      "icon": "aws:sqs",
+      "values": [
+        {
+          "label": "DLQ",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "label": "Ledger DB",
+      "icon": "aws:rds",
+      "values": [
+        {
+          "label": "RPO",
+          "value": "0"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "gw",
+      "to": "orders"
+    },
+    {
+      "from": "orders",
+      "to": "queue",
+      "style": "dashed"
+    },
+    {
+      "from": "orders",
+      "to": "db"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "p99",
+      "meaning": "99% of requests are at least this fast; shows the slow tail, not the average."
+    },
+    {
+      "term": "rps",
+      "meaning": "Requests per second handled right now."
+    },
+    {
+      "term": "SLO",
+      "meaning": "Service level objective: the reliability target the team promises, here 99.95% of requests succeed."
+    },
+    {
+      "term": "DLQ",
+      "meaning": "Dead-letter queue: messages that failed repeatedly and wait for a person to look at them."
+    },
+    {
+      "term": "RPO",
+      "meaning": "Recovery point objective: how much data can be lost in a disaster; 0 means none."
+    },
+    {
+      "term": "PCI",
+      "meaning": "Payment card industry security standard that this component must follow."
+    }
+  ]
+}

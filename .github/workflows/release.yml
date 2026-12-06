@@ -1,0 +1,77 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: App
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run scripts/release/check-tag.ts "$GITHUB_REF_NAME"
+      - run: bun run typecheck
+      - run: bun test
+
+  build:
+    needs: gate
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { os: windows-latest, target: windows-x64 }
+          - { os: ubuntu-latest, target: linux-x64 }
+          - { os: macos-14, target: macos-arm64 }
+          - { os: macos-15-intel, target: macos-x64 }
+    defaults:
+      run:
+        working-directory: App
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run build:portable
+      - run: bun run test:smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archgen-${{ matrix.target }}
+          path: |
+            App/dist/release/*.zip
+            App/dist/release/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: App
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          path: App/dist/release
+          merge-multiple: true
+      - run: bun run scripts/release/checksums.ts dist/release
+      - run: bun run scripts/release/generate-manifests.ts dist/release "$GITHUB_REPOSITORY" "${GITHUB_REPOSITORY_OWNER}"
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/release/*.zip dist/release/*.tar.gz dist/release/SHA256SUMS.txt \
+            dist/release/manifests/winget/* dist/release/manifests/Formula/archgen.rb \
+            --generate-notes --title "ArchGen $GITHUB_REF_NAME"

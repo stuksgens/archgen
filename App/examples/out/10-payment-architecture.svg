@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3629" height="566" viewBox="0 0 3629 566">
+<defs>
+  <pattern id="bg-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#1E293B" opacity="0.65" />
+  </pattern>
+  <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(0, 0, 0, 0.45)" />
+  </filter>
+  <marker id="arrow-end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94A3B8" />
+  </marker>
+</defs>
+<rect width="3629" height="566" fill="#0B1120" />
+<rect width="3629" height="566" fill="url(#bg-dots)" />
+<g id="diagram-header">
+  <text x="40" y="64" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">AWS Serverless Payment Architecture</text>
+  <text x="40" y="88" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#94A3B8">Event-driven checkout flow with idempotent processing and dead-letter resilience</text>
+</g>
+<g id="group-edge-layer">
+  <rect x="452" y="142.66666666666666" width="630" height="159" rx="12" fill="rgba(15, 23, 42, 0.65)" stroke="#8C4FFF" stroke-width="1.6" />
+  <rect x="464" y="152.66666666666666" width="126" height="24" rx="6" fill="#1E293B" />
+  <g transform="translate(470, 155.66666666666666) scale(0.75)" color="#8C4FFF"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="3.5" ry="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 9.5h15M4.5 14.5h15" fill="none" stroke="currentColor" stroke-width="1.5"/></g>
+  <text x="496" y="168.66666666666666" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#93C5FD">Edge &amp; Auth</text>
+</g>
+<g id="group-vpc">
+  <rect x="1312" y="128" width="1851" height="250" rx="12" fill="rgba(15, 23, 42, 0.65)" stroke="#8C4FFF" stroke-width="1.6" />
+  <rect x="1324" y="138" width="183" height="24" rx="6" fill="#1E293B" />
+  <g transform="translate(1330, 141) scale(0.75)" color="#8C4FFF"><path d="M7 17h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.2 3.8 3.8 0 0 0 7 17z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="9.5" y="12" width="5" height="3.5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.5"/></g>
+  <text x="1356" y="154" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#93C5FD">AWS VPC (us-east-1)</text>
+</g>
+<g id="group-private-subnet">
+  <rect x="1685" y="172" width="1449" height="182" rx="12" fill="rgba(15, 23, 42, 0.65)" stroke="#334155" stroke-width="1.6" stroke-dasharray="6 4" />
+  <rect x="1697" y="182" width="214" height="24" rx="6" fill="#1E293B" />
+  <text x="1709" y="198" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#93C5FD">Private Application Subnet</text>
+</g>
+<g id="edge-edge-0">
+  <path d="M 254.0 238.7 L 476.0 238.7" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="326.0" y="241.7" width="49" height="22" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1" />
+  <text x="350.5" y="256.7" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#E2E8F0">HTTPS</text>
+</g>
+<g id="edge-edge-1">
+  <path d="M 663.0 225.7 L 871.0 225.7" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-end)" />
+  <rect x="719.0" y="200.7" width="96" height="22" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1" />
+  <text x="767.0" y="215.7" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#E2E8F0">Validate JWT</text>
+</g>
+<g id="edge-edge-2">
+  <path d="M 663.0 251.7 L 673.0 251.7 L 673.0 274.7 L 1336.0 274.7" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="1159.0" y="277.7" width="76" height="22" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1" />
+  <text x="1197.0" y="292.7" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#E2E8F0">POST /pay</text>
+</g>
+<g id="edge-edge-3">
+  <path d="M 1512.0 274.7 L 1709.0 274.7" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="1568.0" y="277.7" width="56" height="22" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1" />
+  <text x="1596.0" y="292.7" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#E2E8F0">Invoke</text>
+</g>
+<g id="edge-edge-4">
+  <path d="M 1903.0 258.3 L 1913.0 258.3 L 1913.0 241.0 L 2870.0 241.0 L 2870.0 242.0 L 2916.0 242.0" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="2340.0" y="216.0" width="102" height="22" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1" />
+  <text x="2391.0" y="231.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#E2E8F0">Reserve Order</text>
+</g>
+<g id="edge-edge-5">
+  <path d="M 1903.0 291.0 L 2097.0 291.0" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-end)" />
+  <rect x="1959.0" y="294.0" width="82" height="22" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1" />
+  <text x="2000.0" y="309.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#E2E8F0">Enqueue Tx</text>
+</g>
+<g id="edge-edge-6">
+  <path d="M 2284.0 291.0 L 2498.0 291.0" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="2359.5" y="294.0" width="63" height="22" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1" />
+  <text x="2391.0" y="309.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#E2E8F0">Trigger</text>
+</g>
+<g id="edge-edge-7">
+  <path d="M 2708.0 304.0 L 3401.0 304.0" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="3240.0" y="307.0" width="89" height="22" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1" />
+  <text x="3284.5" y="322.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#E2E8F0">Charge Card</text>
+</g>
+<g id="edge-edge-8">
+  <path d="M 2708.0 278.0 L 2718.0 278.0 L 2718.0 268.0 L 2916.0 268.0" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="2764.0" y="271.0" width="96" height="22" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1" />
+  <text x="2812.0" y="286.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#E2E8F0">Mark Settled</text>
+</g>
+<g id="node-cdn">
+  <rect x="476" y="199.66666666666666" width="187" height="78" rx="10" fill="#111C33" stroke="#334155" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="476" y="199.66666666666666" width="4" height="78" rx="2" fill="#8C4FFF" />
+  <rect x="488" y="220.66666666666666" width="36" height="36" rx="8" fill="#1E293B" />
+  <g transform="translate(494, 226.66666666666666)" color="#8C4FFF"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="3.5" ry="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 9.5h15M4.5 14.5h15" fill="none" stroke="currentColor" stroke-width="1.5"/></g>
+  <text x="534" y="229.66666666666666" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F8FAFC">CloudFront CDN</text>
+  <text x="534" y="246.66666666666666" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#94A3B8">WAF + TLS 1.3</text>
+</g>
+<g id="node-auth">
+  <rect x="871" y="186.66666666666666" width="187" height="78" rx="10" fill="#111C33" stroke="#334155" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="871" y="186.66666666666666" width="4" height="78" rx="2" fill="#DD344C" />
+  <rect x="883" y="207.66666666666666" width="36" height="36" rx="8" fill="#1E293B" />
+  <g transform="translate(889, 213.66666666666666)" color="#DD344C"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 16c.8-1.6 2.1-2.3 3.5-2.3s2.7.7 3.5 2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g>
+  <text x="929" y="216.66666666666666" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F8FAFC">Amazon Cognito</text>
+  <text x="929" y="233.66666666666666" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#94A3B8">JWT / OAuth2</text>
+</g>
+<g id="node-checkout-fn">
+  <rect x="1709" y="225.66666666666666" width="194" height="98" rx="10" fill="#111C33" stroke="#334155" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="1709" y="225.66666666666666" width="4" height="98" rx="2" fill="#ED7100" />
+  <rect x="1721" y="256.66666666666663" width="36" height="36" rx="8" fill="#1E293B" />
+  <g transform="translate(1727, 262.66666666666663)" color="#ED7100"><path d="M6 19l5.2-10.5M9 5h3.2l5.8 14h-2.5l-1.9-4.7-3.8 4.7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1767" y="253.66666666666666" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F8FAFC">Checkout Lambda</text>
+  <text x="1767" y="270.66666666666663" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#94A3B8">Node.js 22 ARM64</text>
+  <rect x="1767" y="279.66666666666663" width="76" height="18" rx="9" fill="#3B1F0B" stroke="#9A3412" stroke-width="1" />
+  <text x="1774" y="292.16666666666663" font-family="Consolas, JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#FDBA74">Idempotent</text>
+</g>
+<g id="node-queue">
+  <rect x="2097" y="252" width="187" height="78" rx="10" fill="#111C33" stroke="#334155" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="2097" y="252" width="4" height="78" rx="2" fill="#E7157B" />
+  <rect x="2109" y="273" width="36" height="36" rx="8" fill="#1E293B" />
+  <g transform="translate(2115, 279)" color="#E7157B"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9v6M11 9v6M15 9v6M18 12h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="2155" y="282" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F8FAFC">Payments Queue</text>
+  <text x="2155" y="299" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#94A3B8">FIFO + DLQ</text>
+</g>
+<g id="node-settlement-fn">
+  <rect x="2498" y="252" width="210" height="78" rx="10" fill="#111C33" stroke="#334155" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="2498" y="252" width="4" height="78" rx="2" fill="#ED7100" />
+  <rect x="2510" y="273" width="36" height="36" rx="8" fill="#1E293B" />
+  <g transform="translate(2516, 279)" color="#ED7100"><path d="M6 19l5.2-10.5M9 5h3.2l5.8 14h-2.5l-1.9-4.7-3.8 4.7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="2556" y="282" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F8FAFC">Settlement Worker</text>
+  <text x="2556" y="299" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#94A3B8">Batch Size 10</text>
+</g>
+<g id="node-ledger">
+  <rect x="2916" y="216" width="194" height="78" rx="10" fill="#111C33" stroke="#334155" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="2916" y="216" width="4" height="78" rx="2" fill="#3B48CC" />
+  <rect x="2928" y="237" width="36" height="36" rx="8" fill="#1E293B" />
+  <g transform="translate(2934, 243)" color="#3B48CC"><ellipse cx="12" cy="6" rx="7" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 10l-3 4h2.5l-1 4 3.5-4.5h-2.5z" fill="currentColor"/></g>
+  <text x="2974" y="246" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F8FAFC">Orders DynamoDB</text>
+  <text x="2974" y="263" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#94A3B8">On-Demand + PITR</text>
+</g>
+<g id="node-apigw">
+  <rect x="1336" y="225.66666666666666" width="176" height="98" rx="10" fill="#111C33" stroke="#334155" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="1336" y="225.66666666666666" width="4" height="98" rx="2" fill="#E7157B" />
+  <rect x="1348" y="256.66666666666663" width="36" height="36" rx="8" fill="#1E293B" />
+  <g transform="translate(1354, 262.66666666666663)" color="#E7157B"><path d="M4 6h4v12H4zM16 6h4v12h-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 12h8M11 9l-3 3 3 3M13 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1394" y="253.66666666666666" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F8FAFC">API Gateway</text>
+  <text x="1394" y="270.66666666666663" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#94A3B8">REST v2</text>
+  <rect x="1394" y="279.66666666666663" width="89" height="18" rx="9" fill="#3B1F0B" stroke="#9A3412" stroke-width="1" />
+  <text x="1401" y="292.16666666666663" font-family="Consolas, JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#FDBA74">Rate Limited</text>
+</g>
+<g id="node-client">
+  <rect x="52" y="199.66666666666666" width="202" height="78" rx="10" fill="#111C33" stroke="#334155" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="52" y="199.66666666666666" width="4" height="78" rx="2" fill="#0EA5E9" />
+  <rect x="64" y="220.66666666666666" width="36" height="36" rx="8" fill="#1E293B" />
+  <g transform="translate(70, 226.66666666666666)" color="#0EA5E9"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="110" y="229.66666666666666" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F8FAFC">Web &amp; Mobile App</text>
+  <text x="110" y="246.66666666666666" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#94A3B8">React / Native</text>
+</g>
+<g id="node-psp">
+  <rect x="3401" y="265" width="176" height="78" rx="10" fill="#111C33" stroke="#334155" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="3401" y="265" width="4" height="78" rx="2" fill="#64748B" />
+  <rect x="3413" y="286" width="36" height="36" rx="8" fill="#1E293B" />
+  <g transform="translate(3419, 292)" color="#64748B"><path d="M14 4h6v6M10 14L20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="3459" y="295" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F8FAFC">External PSP</text>
+  <text x="3459" y="312" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#94A3B8">Stripe / Adyen</text>
+</g>
+<g id="note-note-idempotency">
+  <rect x="40" y="418" width="280" height="108" rx="8" fill="#1E1B18" stroke="#78350F" stroke-width="1.2" />
+  <rect x="40" y="418" width="4" height="108" rx="2" fill="#F59E0B" />
+  <text x="54" y="438" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FDE68A">Business Rule: Idempotency</text>
+  <text x="54" y="456" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#FCD34D">Every checkout call requires an</text>
+  <text x="54" y="472" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#FCD34D">Idempotency-Key header stored in</text>
+  <text x="54" y="488" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#FCD34D">DynamoDB with a 24h TTL to prevent</text>
+  <text x="54" y="504" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#FCD34D">double charges.</text>
+</g>
+<g id="note-note-slo">
+  <rect x="336" y="418" width="280" height="92" rx="8" fill="#1E1B18" stroke="#78350F" stroke-width="1.2" />
+  <rect x="336" y="418" width="4" height="92" rx="2" fill="#F59E0B" />
+  <text x="350" y="438" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FDE68A">Performance SLO</text>
+  <text x="350" y="456" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#FCD34D">Synchronous checkout acceptance stays</text>
+  <text x="350" y="472" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#FCD34D">under 180ms p99 by offloading PSP</text>
+  <text x="350" y="488" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#FCD34D">settlement to SQS FIFO.</text>
+</g>
+</svg>

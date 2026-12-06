@@ -1,0 +1,29 @@
+{
+  "title": "Event-Driven Order Processing",
+  "subtitle": "Fan-out through a bus, queues with dead-letter protection, idempotent consumers",
+  "theme": "archgen-black",
+  "groups": [
+    { "id": "ingest", "label": "Ingestion", "icon": "aws:api-gateway" },
+    { "id": "consumers", "label": "Consumers", "icon": "aws:lambda" }
+  ],
+  "nodes": [
+    { "id": "gw", "label": "Orders API", "sublabel": "POST /orders", "icon": "aws:api-gateway", "groupId": "ingest" },
+    { "id": "bus", "label": "Event Bus", "sublabel": "order.created", "icon": "aws:eventbridge" },
+    { "id": "topic", "label": "Order Topic", "sublabel": "Fan-out", "icon": "aws:sns" },
+    { "id": "billing-q", "label": "Billing Queue", "sublabel": "FIFO + DLQ", "icon": "aws:sqs" },
+    { "id": "ship-q", "label": "Shipping Queue", "sublabel": "Standard + DLQ", "icon": "aws:sqs" },
+    { "id": "billing", "label": "Billing Worker", "icon": "aws:lambda", "groupId": "consumers", "badge": "Idempotent" },
+    { "id": "shipping", "label": "Shipping Worker", "icon": "aws:lambda", "groupId": "consumers" },
+    { "id": "orders", "label": "Orders Table", "sublabel": "On-demand", "icon": "aws:dynamodb" }
+  ],
+  "edges": [
+    { "from": "gw", "to": "bus", "label": "Publish" },
+    { "from": "bus", "to": "topic" },
+    { "from": "topic", "to": "billing-q" },
+    { "from": "topic", "to": "ship-q" },
+    { "from": "billing-q", "to": "billing", "label": "Poll" },
+    { "from": "ship-q", "to": "shipping", "label": "Poll" },
+    { "from": "billing", "to": "orders", "label": "Update" },
+    { "from": "shipping", "to": "orders", "label": "Update" }
+  ]
+}

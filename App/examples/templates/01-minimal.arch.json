@@ -1,0 +1,14 @@
+{
+  "title": "Minimal API",
+  "subtitle": "Smallest useful diagram: three nodes, two edges",
+  "theme": "archgen-white",
+  "nodes": [
+    { "id": "client", "label": "Client", "icon": "generic:client" },
+    { "id": "api", "label": "REST API", "sublabel": "Node.js", "icon": "generic:service" },
+    { "id": "db", "label": "Database", "sublabel": "PostgreSQL", "icon": "generic:database" }
+  ],
+  "edges": [
+    { "from": "client", "to": "api", "label": "HTTPS" },
+    { "from": "api", "to": "db", "label": "SQL" }
+  ]
+}

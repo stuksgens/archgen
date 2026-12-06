@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1950" height="452" viewBox="0 0 1950 452">
+<defs>
+  <pattern id="bg-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.65" />
+  </pattern>
+  <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(15, 23, 42, 0.08)" />
+  </filter>
+  <marker id="arrow-end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+  </marker>
+</defs>
+<rect width="1950" height="452" fill="#F8FAFC" />
+<rect width="1950" height="452" fill="url(#bg-dots)" />
+<g id="diagram-header">
+  <text x="40" y="64" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Classic Three-Tier Web App</text>
+  <text x="40" y="88" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">CDN, stateless web servers, application tier and a primary database with cache</text>
+</g>
+<g id="group-web-tier">
+  <rect x="802" y="141" width="224" height="146" rx="12" fill="rgba(255, 255, 255, 0.72)" stroke="#ED7100" stroke-width="1.6" />
+  <rect x="814" y="151" width="104" height="24" rx="6" fill="#EFF6FF" />
+  <g transform="translate(820, 154) scale(0.75)" color="#ED7100"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="846" y="167" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">Web Tier</text>
+</g>
+<g id="group-app-tier">
+  <rect x="1224" y="141" width="224" height="146" rx="12" fill="rgba(255, 255, 255, 0.72)" stroke="#ED7100" stroke-width="1.6" />
+  <rect x="1236" y="151" width="162" height="24" rx="6" fill="#EFF6FF" />
+  <g transform="translate(1242, 154) scale(0.75)" color="#ED7100"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></g>
+  <text x="1268" y="167" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">Application Tier</text>
+</g>
+<g id="group-data-tier">
+  <rect x="1671" y="128" width="227" height="272" rx="12" fill="rgba(255, 255, 255, 0.72)" stroke="#3B48CC" stroke-width="1.6" />
+  <rect x="1683" y="138" width="111" height="24" rx="6" fill="#EFF6FF" />
+  <g transform="translate(1689, 141) scale(0.75)" color="#3B48CC"><ellipse cx="12" cy="6.5" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" fill="none" stroke="currentColor" stroke-width="1.8"/></g>
+  <text x="1715" y="154" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">Data Tier</text>
+</g>
+<g id="edge-edge-0">
+  <path d="M 228.0 224.0 L 421.0 224.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="300.0" y="227.0" width="49" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="324.5" y="242.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">HTTPS</text>
+</g>
+<g id="edge-edge-1">
+  <path d="M 597.0 224.0 L 826.0 224.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="669.0" y="227.0" width="56" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="697.0" y="242.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">Origin</text>
+</g>
+<g id="edge-edge-2">
+  <path d="M 1002.0 224.0 L 1248.0 224.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="1103.0" y="227.0" width="44" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1125.0" y="242.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">gRPC</text>
+</g>
+<g id="edge-edge-3">
+  <path d="M 1424.0 211.0 L 1695.0 211.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="1525.0" y="186.0" width="69" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1559.5" y="201.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">Sessions</text>
+</g>
+<g id="edge-edge-4">
+  <path d="M 1424.0 237.0 L 1604.0 237.0 L 1604.0 327.0 L 1695.0 327.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="1537.5" y="240.0" width="44" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1559.5" y="255.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">SQL</text>
+</g>
+<g id="node-web">
+  <rect x="826" y="185" width="176" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="826" y="185" width="4" height="78" rx="2" fill="#ED7100" />
+  <rect x="838" y="206" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(844, 212)" color="#ED7100"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="884" y="215" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Web Servers</text>
+  <text x="884" y="232" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Nginx x2</text>
+</g>
+<g id="node-app">
+  <rect x="1248" y="185" width="176" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="1248" y="185" width="4" height="78" rx="2" fill="#ED7100" />
+  <rect x="1260" y="206" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(1266, 212)" color="#ED7100"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></g>
+  <text x="1306" y="215" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">App Service</text>
+  <text x="1306" y="232" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Containers</text>
+</g>
+<g id="node-cache">
+  <rect x="1695" y="172" width="179" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="1695" y="172" width="4" height="78" rx="2" fill="#EF4444" />
+  <rect x="1707" y="193" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(1713, 199)" color="#EF4444"><path d="M13 3L5 14h6l-1 7 9-11h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></g>
+  <text x="1753" y="202" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Session Cache</text>
+  <text x="1753" y="219" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Redis</text>
+</g>
+<g id="node-db">
+  <rect x="1695" y="278" width="176" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="1695" y="278" width="4" height="98" rx="2" fill="#3B48CC" />
+  <rect x="1707" y="309" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(1713, 315)" color="#3B48CC"><ellipse cx="12" cy="6.5" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" fill="none" stroke="currentColor" stroke-width="1.8"/></g>
+  <text x="1753" y="306" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Primary DB</text>
+  <text x="1753" y="323" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">PostgreSQL</text>
+  <rect x="1753" y="332" width="64" height="18" rx="9" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1" />
+  <text x="1760" y="344.5" font-family="Consolas, JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#C2410C">Multi-AZ</text>
+</g>
+<g id="node-user">
+  <rect x="52" y="192" width="176" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="52" y="192" width="4" height="64" rx="2" fill="#0EA5E9" />
+  <rect x="64" y="206" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(70, 212)" color="#0EA5E9"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 19c.8-3.2 3.4-5 7-5s6.2 1.8 7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="110" y="228" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Users</text>
+</g>
+<g id="node-cdn">
+  <rect x="421" y="185" width="176" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="421" y="185" width="4" height="78" rx="2" fill="#8C4FFF" />
+  <rect x="433" y="206" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(439, 212)" color="#8C4FFF"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="3.5" ry="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 9.5h15M4.5 14.5h15" fill="none" stroke="currentColor" stroke-width="1.5"/></g>
+  <text x="479" y="215" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">CDN</text>
+  <text x="479" y="232" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Static assets</text>
+</g>
+</svg>

@@ -1,0 +1,89 @@
+{
+  "title": "Data flow, vertical",
+  "subtitle": "\"direction\": \"vertical\" (same as DOWN): the same diagram reads top to bottom",
+  "direction": "vertical",
+  "theme": "archgen-white",
+  "groups": [
+    {
+      "id": "ingest",
+      "label": "Ingestion",
+      "icon": "aws:s3"
+    },
+    {
+      "id": "serve",
+      "label": "Serving",
+      "icon": "aws:ecs"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "src",
+      "label": "Sources",
+      "sublabel": "Apps, partners, files",
+      "icon": "generic:client"
+    },
+    {
+      "id": "queue",
+      "label": "Landing queue",
+      "icon": "aws:sqs",
+      "groupId": "ingest"
+    },
+    {
+      "id": "etl",
+      "label": "Transform",
+      "sublabel": "Validate and enrich",
+      "icon": "aws:lambda",
+      "groupId": "ingest"
+    },
+    {
+      "id": "store",
+      "label": "Warehouse",
+      "sublabel": "Columnar storage",
+      "icon": "generic:database",
+      "groupId": "serve"
+    },
+    {
+      "id": "api",
+      "label": "Query API",
+      "icon": "aws:api-gateway",
+      "groupId": "serve"
+    },
+    {
+      "id": "users",
+      "label": "Analysts",
+      "icon": "generic:user"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src",
+      "to": "queue",
+      "label": "events"
+    },
+    {
+      "from": "queue",
+      "to": "etl"
+    },
+    {
+      "from": "etl",
+      "to": "store",
+      "label": "load"
+    },
+    {
+      "from": "store",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "users",
+      "label": "SQL / REST"
+    }
+  ],
+  "notes": [
+    {
+      "id": "n",
+      "title": "Which one?",
+      "text": "vertical reads top to bottom: best for documents, portrait pages and long flows."
+    }
+  ]
+}

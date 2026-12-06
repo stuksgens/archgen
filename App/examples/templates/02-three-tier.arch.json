@@ -1,0 +1,25 @@
+{
+  "title": "Classic Three-Tier Web App",
+  "subtitle": "CDN, stateless web servers, application tier and a primary database with cache",
+  "theme": "archgen-white",
+  "groups": [
+    { "id": "web-tier", "label": "Web Tier", "icon": "aws:ec2" },
+    { "id": "app-tier", "label": "Application Tier", "icon": "aws:ecs" },
+    { "id": "data-tier", "label": "Data Tier", "icon": "aws:rds" }
+  ],
+  "nodes": [
+    { "id": "user", "label": "Users", "icon": "generic:user" },
+    { "id": "cdn", "label": "CDN", "sublabel": "Static assets", "icon": "aws:cloudfront" },
+    { "id": "web", "label": "Web Servers", "sublabel": "Nginx x2", "icon": "aws:ec2", "groupId": "web-tier" },
+    { "id": "app", "label": "App Service", "sublabel": "Containers", "icon": "aws:ecs", "groupId": "app-tier" },
+    { "id": "cache", "label": "Session Cache", "sublabel": "Redis", "icon": "generic:cache", "groupId": "data-tier" },
+    { "id": "db", "label": "Primary DB", "sublabel": "PostgreSQL", "icon": "aws:rds", "groupId": "data-tier", "badge": "Multi-AZ" }
+  ],
+  "edges": [
+    { "from": "user", "to": "cdn", "label": "HTTPS" },
+    { "from": "cdn", "to": "web", "label": "Origin" },
+    { "from": "web", "to": "app", "label": "gRPC" },
+    { "from": "app", "to": "cache", "label": "Sessions" },
+    { "from": "app", "to": "db", "label": "SQL" }
+  ]
+}

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="582" height="1492" viewBox="0 0 582 1492">
+<defs>
+  <pattern id="bg-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.65" />
+  </pattern>
+  <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(15, 23, 42, 0.08)" />
+  </filter>
+  <marker id="arrow-end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+  </marker>
+</defs>
+<rect width="582" height="1492" fill="#F8FAFC" />
+<rect width="582" height="1492" fill="url(#bg-dots)" />
+<g id="diagram-header">
+  <text x="40" y="64" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Data flow, vertical</text>
+  <text x="40" y="88" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">&quot;direction&quot;: &quot;vertical&quot; (same as DOWN): the same diagram reads top to bottom</text>
+</g>
+<g id="group-ingest">
+  <rect x="52" y="377" width="250" height="266" rx="12" fill="rgba(255, 255, 255, 0.72)" stroke="#3F8624" stroke-width="1.6" />
+  <rect x="64" y="387" width="111" height="24" rx="6" fill="#EFF6FF" />
+  <g transform="translate(70, 390) scale(0.75)" color="#3F8624"><path d="M5 7l1.8 11.5c.2 1.2 2.4 2 5.2 2s5-.8 5.2-2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="12" cy="7" rx="7" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12.5c1.5 1 4.5 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g>
+  <text x="96" y="403" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">Ingestion</text>
+</g>
+<g id="group-serve">
+  <rect x="61.5" y="819" width="231" height="266" rx="12" fill="rgba(255, 255, 255, 0.72)" stroke="#ED7100" stroke-width="1.6" />
+  <rect x="73.5" y="829" width="97" height="24" rx="6" fill="#EFF6FF" />
+  <g transform="translate(79.5, 832) scale(0.75)" color="#ED7100"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></g>
+  <text x="105.5" y="845" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">Serving</text>
+</g>
+<g id="edge-edge-0">
+  <path d="M 177.0 206.0 L 177.0 421.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="119.0" y="278.0" width="56" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="147.0" y="293.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">events</text>
+</g>
+<g id="edge-edge-1">
+  <path d="M 177.0 485.0 L 177.0 541.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+</g>
+<g id="edge-edge-2">
+  <path d="M 177.0 619.0 L 177.0 863.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="131.0" y="720.0" width="44" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="153.0" y="735.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">load</text>
+</g>
+<g id="edge-edge-3">
+  <path d="M 177.0 941.0 L 177.0 997.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+</g>
+<g id="edge-edge-4">
+  <path d="M 177.0 1061.0 L 177.0 1256.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="93.0" y="1162.0" width="82" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="134.0" y="1177.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">SQL / REST</text>
+</g>
+<g id="node-queue">
+  <rect x="87.5" y="421" width="179" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="87.5" y="421" width="4" height="64" rx="2" fill="#E7157B" />
+  <rect x="99.5" y="435" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(105.5, 441)" color="#E7157B"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9v6M11 9v6M15 9v6M18 12h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="145.5" y="457" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Landing queue</text>
+</g>
+<g id="node-etl">
+  <rect x="76" y="541" width="202" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="76" y="541" width="4" height="78" rx="2" fill="#ED7100" />
+  <rect x="88" y="562" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(94, 568)" color="#ED7100"><path d="M6 19l5.2-10.5M9 5h3.2l5.8 14h-2.5l-1.9-4.7-3.8 4.7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="134" y="571" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Transform</text>
+  <text x="134" y="588" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Validate and enrich</text>
+</g>
+<g id="node-store">
+  <rect x="85.5" y="863" width="183" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="85.5" y="863" width="4" height="78" rx="2" fill="#3B82F6" />
+  <rect x="97.5" y="884" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(103.5, 890)" color="#3B82F6"><ellipse cx="12" cy="6" rx="7" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8" fill="none" stroke="currentColor" stroke-width="1.8"/></g>
+  <text x="143.5" y="893" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Warehouse</text>
+  <text x="143.5" y="910" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Columnar storage</text>
+</g>
+<g id="node-api">
+  <rect x="89" y="997" width="176" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="89" y="997" width="4" height="64" rx="2" fill="#E7157B" />
+  <rect x="101" y="1011" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(107, 1017)" color="#E7157B"><path d="M4 6h4v12H4zM16 6h4v12h-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 12h8M11 9l-3 3 3 3M13 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="147" y="1033" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Query API</text>
+</g>
+<g id="node-src">
+  <rect x="69.5" y="128" width="215" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="69.5" y="128" width="4" height="78" rx="2" fill="#0EA5E9" />
+  <rect x="81.5" y="149" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(87.5, 155)" color="#0EA5E9"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="127.5" y="158" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Sources</text>
+  <text x="127.5" y="175" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Apps, partners, files</text>
+</g>
+<g id="node-users">
+  <rect x="89" y="1256" width="176" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="89" y="1256" width="4" height="64" rx="2" fill="#0EA5E9" />
+  <rect x="101" y="1270" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(107, 1276)" color="#0EA5E9"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 19c.8-3.2 3.4-5 7-5s6.2 1.8 7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="147" y="1292" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Analysts</text>
+</g>
+<g id="note-n">
+  <rect x="40" y="1360" width="280" height="92" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
+  <rect x="40" y="1360" width="4" height="92" rx="2" fill="#D97706" />
+  <text x="54" y="1380" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350F">Which one?</text>
+  <text x="54" y="1398" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">vertical reads top to bottom: best for</text>
+  <text x="54" y="1414" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">documents, portrait pages and long</text>
+  <text x="54" y="1430" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">flows.</text>
+</g>
+</svg>

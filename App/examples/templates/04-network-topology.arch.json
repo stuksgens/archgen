@@ -1,0 +1,30 @@
+{
+  "title": "Network Topology: VPC with Public, Private and Data Subnets",
+  "subtitle": "Three levels of nesting: only the edge layer is reachable from the internet",
+  "direction": "DOWN",
+  "theme": "archgen-white",
+  "groups": [
+    { "id": "vpc", "label": "VPC 10.0.0.0/16", "icon": "aws:vpc" },
+    { "id": "public", "label": "Public Subnets", "parentId": "vpc" },
+    { "id": "private", "label": "Private App Subnets", "parentId": "vpc" },
+    { "id": "data", "label": "Isolated Data Subnets", "parentId": "vpc" }
+  ],
+  "nodes": [
+    { "id": "internet", "label": "Internet", "icon": "generic:external" },
+    { "id": "alb", "label": "Load Balancer", "sublabel": "HTTPS :443", "icon": "aws:api-gateway", "groupId": "public" },
+    { "id": "nat", "label": "NAT Gateway", "sublabel": "Egress only", "icon": "generic:service", "groupId": "public" },
+    { "id": "app-a", "label": "App Server A", "sublabel": "AZ a", "icon": "aws:ec2", "groupId": "private" },
+    { "id": "app-b", "label": "App Server B", "sublabel": "AZ b", "icon": "aws:ec2", "groupId": "private" },
+    { "id": "db", "label": "Database", "sublabel": "No internet route", "icon": "aws:rds", "groupId": "data", "badge": "Encrypted" },
+    { "id": "thirdparty", "label": "Payment API", "sublabel": "Third party", "icon": "generic:external" }
+  ],
+  "edges": [
+    { "from": "internet", "to": "alb", "label": "HTTPS" },
+    { "from": "alb", "to": "app-a" },
+    { "from": "alb", "to": "app-b" },
+    { "from": "app-a", "to": "db", "label": "SQL" },
+    { "from": "app-b", "to": "db", "label": "SQL" },
+    { "from": "app-a", "to": "nat", "label": "Outbound", "style": "dashed" },
+    { "from": "nat", "to": "thirdparty", "label": "HTTPS", "style": "dashed" }
+  ]
+}

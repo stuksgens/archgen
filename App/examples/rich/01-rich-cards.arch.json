@@ -1,0 +1,120 @@
+{
+  "title": "Rich cards demo",
+  "subtitle": "values, points, markers and legend",
+  "direction": "RIGHT",
+  "theme": "archgen-white",
+  "groups": [
+    {
+      "id": "core",
+      "label": "Core services",
+      "icon": "aws:vpc"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "api",
+      "label": "API Gateway",
+      "sublabel": "Public entry point",
+      "icon": "aws:api-gateway",
+      "badge": "v2",
+      "values": [
+        {
+          "label": "p99",
+          "value": "180 ms"
+        },
+        {
+          "label": "rps",
+          "value": "4.2k"
+        },
+        {
+          "label": "SLO",
+          "value": "99.95%"
+        }
+      ],
+      "points": [
+        "Rate limited per API key",
+        "JWT validated at the edge"
+      ]
+    },
+    {
+      "id": "orders",
+      "label": "Orders service",
+      "sublabel": "Creates and tracks orders for every checkout across all regions, including retries, idempotency keys and reconciliation jobs that run nightly",
+      "icon": "generic:service",
+      "groupId": "core",
+      "values": [
+        {
+          "label": "p99",
+          "value": "220 ms"
+        }
+      ],
+      "points": [
+        "Idempotent by key",
+        "Retries x3 with jitter",
+        "Outbox pattern guarantees delivery to the queue and downstream consumers",
+        "Saga compensation for payment failures",
+        "Emits OrderCreated"
+      ]
+    },
+    {
+      "id": "db",
+      "label": "Orders DB",
+      "icon": "generic:database",
+      "groupId": "core",
+      "values": [
+        {
+          "label": "size",
+          "value": "1.2 TB"
+        }
+      ]
+    },
+    {
+      "id": "lb",
+      "label": "Edge LB",
+      "icon": "generic:load-balancer"
+    },
+    {
+      "id": "fw",
+      "label": "WAF",
+      "icon": "waf"
+    }
+  ],
+  "edges": [
+    {
+      "from": "fw",
+      "to": "lb"
+    },
+    {
+      "from": "lb",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "orders",
+      "label": "HTTPS"
+    },
+    {
+      "from": "orders",
+      "to": "db"
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "attachTo": "db",
+      "title": "Why DynamoDB-like",
+      "text": "Single-digit millisecond reads at any scale; chosen over relational because access patterns are key based and the team wants zero maintenance windows."
+    },
+    {
+      "id": "n2",
+      "attachTo": "core",
+      "title": "Core boundary",
+      "text": "All services inside this group share a deployment pipeline."
+    },
+    {
+      "id": "n3",
+      "title": "General",
+      "text": "Numbers are indicative."
+    }
+  ]
+}

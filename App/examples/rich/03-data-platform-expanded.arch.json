@@ -1,0 +1,37 @@
+{
+  "title": "Data platform (expanded cards)",
+  "subtitle": "Render with --detail expanded to see every value and bullet; compact gives the overview",
+  "direction": "RIGHT",
+  "theme": "archgen-white",
+  "layout": { "detail": "expanded" },
+  "groups": [
+    { "id": "ingest", "label": "Ingestion", "icon": "lucide:activity" },
+    { "id": "lake", "label": "Lakehouse", "icon": "aws:s3" }
+  ],
+  "nodes": [
+    { "id": "apps", "label": "Product apps", "sublabel": "Event producers", "icon": "generic:client",
+      "values": [{ "label": "events/s", "value": "42k" }],
+      "points": ["Schema registry enforced", "At-least-once delivery"] },
+    { "id": "stream", "label": "Event stream", "icon": "lucide:activity", "groupId": "ingest",
+      "values": [{ "label": "shards", "value": "64" }, { "label": "retention", "value": "7 d" }, { "label": "lag p95", "value": "1.8 s" }],
+      "points": ["Partitioned by tenant", "Replayable for backfills", "Encrypted with a CMK"] },
+    { "id": "raw", "label": "Raw zone", "sublabel": "Immutable landing", "icon": "aws:s3", "groupId": "lake",
+      "values": [{ "label": "size", "value": "310 TB" }, { "label": "growth", "value": "+2 TB/d" }],
+      "points": ["Parquet, partitioned by date", "Lifecycle to cold after 90 d"] },
+    { "id": "curated", "label": "Curated zone", "sublabel": "Modelled and tested", "icon": "aws:s3", "groupId": "lake",
+      "values": [{ "label": "tables", "value": "420" }, { "label": "freshness", "value": "< 15 min" }],
+      "points": ["Data contracts per table", "Quality checks block bad loads", "Column-level lineage"] },
+    { "id": "bi", "label": "BI & ML", "sublabel": "Consumers", "icon": "generic:service",
+      "values": [{ "label": "dashboards", "value": "180" }, { "label": "models", "value": "23" }],
+      "points": ["Row-level security", "Feature store shared with ML"] }
+  ],
+  "edges": [
+    { "from": "apps", "to": "stream", "label": "events" },
+    { "from": "stream", "to": "raw", "label": "stream sink" },
+    { "from": "raw", "to": "curated", "label": "transform" },
+    { "from": "curated", "to": "bi", "label": "serve" }
+  ],
+  "notes": [
+    { "id": "n1", "title": "Ownership", "text": "Ingestion belongs to Platform; the curated zone belongs to the data domain teams." }
+  ]
+}

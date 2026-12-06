@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1594" height="591" viewBox="0 0 1594 591">
+<defs>
+  <pattern id="bg-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.65" />
+  </pattern>
+  <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(15, 23, 42, 0.08)" />
+  </filter>
+  <marker id="arrow-end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+  </marker>
+</defs>
+<rect width="1594" height="591" fill="#F8FAFC" />
+<rect width="1594" height="591" fill="url(#bg-dots)" />
+<g id="diagram-header">
+  <text x="40" y="64" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Rich cards demo</text>
+  <text x="40" y="88" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">values, points, markers and legend</text>
+</g>
+<g id="group-core">
+  <rect x="942" y="128" width="600" height="164" rx="12" fill="rgba(255, 255, 255, 0.72)" stroke="#8C4FFF" stroke-width="1.6" />
+  <rect x="954" y="138" width="140" height="24" rx="6" fill="#EFF6FF" />
+  <g transform="translate(960, 141) scale(0.75)" color="#8C4FFF"><path d="M7 17h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.2 3.8 3.8 0 0 0 7 17z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="9.5" y="12" width="5" height="3.5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.5"/></g>
+  <text x="986" y="154" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">Core services</text>
+</g>
+<g id="edge-edge-0">
+  <path d="M 228.0 220.0 L 300.0 220.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+</g>
+<g id="edge-edge-1">
+  <path d="M 476.0 220.0 L 548.0 220.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+</g>
+<g id="edge-edge-2">
+  <path d="M 744.0 220.0 L 966.0 220.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="816.0" y="223.0" width="49" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="840.5" y="238.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">HTTPS</text>
+</g>
+<g id="edge-edge-3">
+  <path d="M 1286.0 220.0 L 1342.0 220.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+</g>
+<g id="node-orders">
+  <rect x="966" y="172" width="320" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="966" y="172" width="4" height="96" rx="2" fill="#6366F1" />
+  <rect x="978" y="186" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(984, 192)" color="#6366F1"><rect x="4" y="4" width="16" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="14" width="16" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="7" r="1" fill="currentColor"/><circle cx="8" cy="17" r="1" fill="currentColor"/></g>
+  <text x="1024" y="199" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Orders service</text>
+  <text x="1024" y="214" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Creates and tracks orders for every</text>
+  <text x="1024" y="228" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">checkout across all regions, includi…</text>
+  <rect x="1024" y="234" width="76" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+  <text x="1032" y="246.5" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#3730A3">p99 <tspan font-weight="700">220 ms</tspan></text>
+</g>
+<g id="node-db">
+  <rect x="1342" y="187" width="176" height="66" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="1342" y="187" width="4" height="66" rx="2" fill="#3B82F6" />
+  <rect x="1354" y="202" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(1360, 208)" color="#3B82F6"><ellipse cx="12" cy="6" rx="7" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8" fill="none" stroke="currentColor" stroke-width="1.8"/></g>
+  <text x="1400" y="214" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Orders DB</text>
+  <rect x="1400" y="219" width="82" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+  <text x="1408" y="231.5" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#3730A3">size <tspan font-weight="700">1.2 TB</tspan></text>
+</g>
+<g id="node-api">
+  <rect x="548" y="156" width="196" height="128" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="548" y="156" width="4" height="128" rx="2" fill="#E7157B" />
+  <rect x="560" y="170" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(566, 176)" color="#E7157B"><path d="M4 6h4v12H4zM16 6h4v12h-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 12h8M11 9l-3 3 3 3M13 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="606" y="183" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">API Gateway</text>
+  <text x="606" y="198" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Public entry point</text>
+  <rect x="606" y="206" width="27" height="18" rx="9" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1" />
+  <text x="613" y="218.5" font-family="Consolas, JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#C2410C">v2</text>
+  <rect x="606" y="228" width="76" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+  <text x="614" y="240.5" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#3730A3">p99 <tspan font-weight="700">180 ms</tspan></text>
+  <rect x="606" y="250" width="64" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+  <text x="614" y="262.5" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#3730A3">rps <tspan font-weight="700">4.2k</tspan></text>
+</g>
+<g id="node-lb">
+  <rect x="300" y="188" width="176" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="300" y="188" width="4" height="64" rx="2" fill="#8C4FFF" />
+  <rect x="312" y="202" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(318, 208)" color="#8C4FFF"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></g></g>
+  <text x="358" y="224" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Edge LB</text>
+</g>
+<g id="node-fw">
+  <rect x="52" y="188" width="176" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="52" y="188" width="4" height="64" rx="2" fill="#DD344C" />
+  <rect x="64" y="202" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(70, 208)" color="#DD344C"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v2.107"/><path d="M17 9c1 3 2.5 3.5 3.5 4.5A5 5 0 0 1 22 17a5 5 0 0 1-10 0c0-.3 0-.6.1-.9a2 2 0 1 0 3.3-2C13 11.5 16 9 17 9"/><path d="M21 8.274V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.938"/><path d="M3 15h5.253"/><path d="M3 9h8.228"/><path d="M8 15v6"/><path d="M8 3v6"/></g></g>
+  <text x="110" y="224" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">WAF</text>
+</g>
+<g id="note-n1">
+  <rect x="40" y="332" width="280" height="108" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
+  <rect x="40" y="332" width="4" height="108" rx="2" fill="#D97706" />
+  <text x="54" y="352" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350F">Why DynamoDB-like</text>
+  <text x="54" y="370" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">Single-digit millisecond reads at any</text>
+  <text x="54" y="386" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">scale; chosen over relational because</text>
+  <text x="54" y="402" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">access patterns are key based and the</text>
+  <text x="54" y="418" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">team wants zero maintenance windows.</text>
+</g>
+<g id="note-n2">
+  <rect x="336" y="332" width="280" height="76" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
+  <rect x="336" y="332" width="4" height="76" rx="2" fill="#D97706" />
+  <text x="350" y="352" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350F">Core boundary</text>
+  <text x="350" y="370" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">All services inside this group share a</text>
+  <text x="350" y="386" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">deployment pipeline.</text>
+</g>
+<g id="note-n3">
+  <rect x="632" y="332" width="280" height="60" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
+  <rect x="632" y="332" width="4" height="60" rx="2" fill="#D97706" />
+  <text x="646" y="352" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350F">General</text>
+  <text x="646" y="370" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">Numbers are indicative.</text>
+</g>
+<g id="legend">
+  <rect x="40" y="468" width="1000" height="83" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  <text x="56" y="492" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#334155">Notes</text>
+<g id="legend-marker-1">
+  <circle cx="68" cy="515" r="9" fill="#FACC15" stroke="#FFFFFF" stroke-width="2" />
+  <text x="68" y="519" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2937">1</text>
+</g>
+  <text x="84" y="519" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">Orders service</text>
+  <text x="84" y="536" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#334155">Creates and tracks orders for every checkout across all regions, including retries, idempotency keys and reconciliation jobs that run nightly</text>
+</g>
+<g id="marker-1">
+  <circle cx="1276" cy="172" r="10" fill="#FACC15" stroke="#FFFFFF" stroke-width="2" />
+  <text x="1276" y="176" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2937">1</text>
+</g>
+</svg>

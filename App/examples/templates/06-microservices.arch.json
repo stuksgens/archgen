@@ -1,0 +1,39 @@
+{
+  "title": "Microservices Platform",
+  "subtitle": "One gateway, independent services each owning its data, shared event bus",
+  "direction": "RIGHT",
+  "theme": "archgen-white",
+  "groups": [
+    { "id": "edge", "label": "Edge & Identity", "icon": "aws:cloudfront" },
+    { "id": "services", "label": "Services (ECS)", "icon": "aws:ecs" },
+    { "id": "stores", "label": "Data Stores", "icon": "aws:rds" }
+  ],
+  "nodes": [
+    { "id": "web", "label": "Web & Mobile", "icon": "generic:client" },
+    { "id": "cdn", "label": "CDN + WAF", "icon": "aws:cloudfront", "groupId": "edge" },
+    { "id": "auth", "label": "Identity", "sublabel": "OIDC", "icon": "aws:cognito", "groupId": "edge" },
+    { "id": "gw", "label": "API Gateway", "icon": "aws:api-gateway", "groupId": "edge", "badge": "Rate limited" },
+    { "id": "catalog", "label": "Catalog", "icon": "aws:ecs", "groupId": "services" },
+    { "id": "cart", "label": "Cart", "icon": "aws:ecs", "groupId": "services" },
+    { "id": "orders", "label": "Orders", "icon": "aws:ecs", "groupId": "services" },
+    { "id": "search", "label": "Search", "icon": "aws:ecs", "groupId": "services" },
+    { "id": "catalog-db", "label": "Catalog DB", "sublabel": "PostgreSQL", "icon": "aws:rds", "groupId": "stores" },
+    { "id": "cart-cache", "label": "Cart Store", "sublabel": "Redis", "icon": "generic:cache", "groupId": "stores" },
+    { "id": "orders-db", "label": "Orders DB", "sublabel": "DynamoDB", "icon": "aws:dynamodb", "groupId": "stores" },
+    { "id": "bus", "label": "Event Bus", "icon": "aws:eventbridge" }
+  ],
+  "edges": [
+    { "from": "web", "to": "cdn" },
+    { "from": "cdn", "to": "gw" },
+    { "from": "auth", "to": "gw", "label": "JWT", "style": "dashed" },
+    { "from": "gw", "to": "catalog" },
+    { "from": "gw", "to": "cart" },
+    { "from": "gw", "to": "orders" },
+    { "from": "gw", "to": "search" },
+    { "from": "catalog", "to": "catalog-db" },
+    { "from": "cart", "to": "cart-cache" },
+    { "from": "orders", "to": "orders-db" },
+    { "from": "orders", "to": "bus", "label": "order.created", "style": "dashed" },
+    { "from": "bus", "to": "search", "label": "Reindex", "style": "dashed" }
+  ]
+}

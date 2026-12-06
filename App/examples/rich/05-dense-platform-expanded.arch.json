@@ -1,0 +1,395 @@
+{
+  "subtitle": "Every card carries six metrics and five bullets; the three files differ only in layout.detail",
+  "direction": "RIGHT",
+  "theme": "archgen-white",
+  "groups": [
+    {
+      "id": "edge",
+      "label": "Edge",
+      "icon": "aws:cloudfront"
+    },
+    {
+      "id": "core",
+      "label": "Core services",
+      "icon": "aws:ecs"
+    },
+    {
+      "id": "data",
+      "label": "Data layer",
+      "icon": "aws:rds"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gw",
+      "label": "API Gateway",
+      "sublabel": "Public entry point for web, mobile and partner traffic",
+      "icon": "aws:api-gateway",
+      "groupId": "edge",
+      "badge": "v3",
+      "values": [
+        {
+          "label": "p50",
+          "value": "42 ms"
+        },
+        {
+          "label": "p99",
+          "value": "180 ms"
+        },
+        {
+          "label": "rps",
+          "value": "6.1k"
+        },
+        {
+          "label": "errors",
+          "value": "0.12%"
+        },
+        {
+          "label": "SLO",
+          "value": "99.95%"
+        },
+        {
+          "label": "burn",
+          "value": "0.4x"
+        }
+      ],
+      "points": [
+        "JWT validated at the edge",
+        "Rate limited per API key and per tenant",
+        "Canary routing by header",
+        "WAF managed rules plus custom blocks",
+        "Request IDs propagated downstream"
+      ]
+    },
+    {
+      "id": "auth",
+      "label": "Identity",
+      "sublabel": "OIDC provider and session service",
+      "icon": "aws:cognito",
+      "groupId": "edge",
+      "values": [
+        {
+          "label": "logins/min",
+          "value": "1.9k"
+        },
+        {
+          "label": "p99",
+          "value": "95 ms"
+        },
+        {
+          "label": "MFA rate",
+          "value": "71%"
+        },
+        {
+          "label": "lockouts",
+          "value": "14/h"
+        },
+        {
+          "label": "tokens",
+          "value": "15 min"
+        },
+        {
+          "label": "refresh",
+          "value": "30 d"
+        }
+      ],
+      "points": [
+        "Passkeys and TOTP supported",
+        "Refresh token rotation on every use",
+        "Risk-based step-up challenges",
+        "Tenant-scoped signing keys",
+        "Audit stream to the SIEM"
+      ]
+    },
+    {
+      "id": "orders",
+      "label": "Orders",
+      "sublabel": "Checkout, payment orchestration and fulfilment state machine",
+      "icon": "aws:ecs",
+      "groupId": "core",
+      "badge": "Tier 1",
+      "values": [
+        {
+          "label": "p99",
+          "value": "240 ms"
+        },
+        {
+          "label": "rps",
+          "value": "1.4k"
+        },
+        {
+          "label": "SLO",
+          "value": "99.95%"
+        },
+        {
+          "label": "pods",
+          "value": "18"
+        },
+        {
+          "label": "CPU",
+          "value": "61%"
+        },
+        {
+          "label": "retries",
+          "value": "2.3%"
+        }
+      ],
+      "points": [
+        "Idempotent by request key",
+        "Saga with compensating steps",
+        "Retries x3 with jitter",
+        "Outbox pattern for events",
+        "Feature flags per tenant"
+      ]
+    },
+    {
+      "id": "catalog",
+      "label": "Catalog",
+      "sublabel": "Products, prices and availability read model",
+      "icon": "aws:ecs",
+      "groupId": "core",
+      "values": [
+        {
+          "label": "p99",
+          "value": "80 ms"
+        },
+        {
+          "label": "rps",
+          "value": "4.8k"
+        },
+        {
+          "label": "cache hit",
+          "value": "94%"
+        },
+        {
+          "label": "pods",
+          "value": "12"
+        },
+        {
+          "label": "index lag",
+          "value": "2 s"
+        },
+        {
+          "label": "items",
+          "value": "3.2M"
+        }
+      ],
+      "points": [
+        "Read-through cache with 60 s TTL",
+        "Search index rebuilt nightly",
+        "Price changes published as events",
+        "Soft deletes keep history",
+        "GraphQL and REST facades"
+      ]
+    },
+    {
+      "id": "pay",
+      "label": "Payments",
+      "sublabel": "Gateway abstraction over three card processors",
+      "icon": "generic:external",
+      "groupId": "core",
+      "badge": "PCI",
+      "values": [
+        {
+          "label": "p99",
+          "value": "410 ms"
+        },
+        {
+          "label": "approval",
+          "value": "96.2%"
+        },
+        {
+          "label": "chargebacks",
+          "value": "0.07%"
+        },
+        {
+          "label": "timeouts",
+          "value": "0.9%"
+        },
+        {
+          "label": "fraud holds",
+          "value": "1.1%"
+        },
+        {
+          "label": "settle",
+          "value": "T+1"
+        }
+      ],
+      "points": [
+        "Tokenised cards only, no PANs stored",
+        "Circuit breaker per processor",
+        "Smart routing by cost and approval",
+        "3-D Secure when risk requires it",
+        "Daily reconciliation against ledgers"
+      ]
+    },
+    {
+      "id": "ledger",
+      "label": "Ledger DB",
+      "sublabel": "Append-only double-entry ledger",
+      "icon": "aws:rds",
+      "groupId": "data",
+      "badge": "Multi-AZ",
+      "values": [
+        {
+          "label": "size",
+          "value": "2.4 TB"
+        },
+        {
+          "label": "IOPS",
+          "value": "18k"
+        },
+        {
+          "label": "replicas",
+          "value": "3"
+        },
+        {
+          "label": "lag",
+          "value": "<1 s"
+        },
+        {
+          "label": "backups",
+          "value": "35 d"
+        },
+        {
+          "label": "RPO",
+          "value": "0"
+        }
+      ],
+      "points": [
+        "Serializable isolation for postings",
+        "Point-in-time recovery enabled",
+        "Encrypted with customer-managed keys",
+        "Partitioned by month",
+        "Read replicas for reporting"
+      ]
+    },
+    {
+      "id": "events",
+      "label": "Event Bus",
+      "sublabel": "Domain events between services",
+      "icon": "aws:eventbridge",
+      "groupId": "data",
+      "values": [
+        {
+          "label": "events/s",
+          "value": "9.7k"
+        },
+        {
+          "label": "lag p95",
+          "value": "1.2 s"
+        },
+        {
+          "label": "DLQ",
+          "value": "3"
+        },
+        {
+          "label": "rules",
+          "value": "64"
+        },
+        {
+          "label": "retention",
+          "value": "14 d"
+        },
+        {
+          "label": "consumers",
+          "value": "11"
+        }
+      ],
+      "points": [
+        "Schema registry with compatibility checks",
+        "Replay from any timestamp",
+        "Dead-letter queue with alarms",
+        "At-least-once, consumers deduplicate",
+        "Cross-region replication to DR"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "gw",
+      "to": "auth",
+      "label": "verify",
+      "style": "dashed"
+    },
+    {
+      "from": "gw",
+      "to": "orders",
+      "label": "checkout"
+    },
+    {
+      "from": "gw",
+      "to": "catalog",
+      "label": "browse"
+    },
+    {
+      "from": "orders",
+      "to": "pay",
+      "label": "charge"
+    },
+    {
+      "from": "pay",
+      "to": "ledger",
+      "label": "post entry"
+    },
+    {
+      "from": "orders",
+      "to": "events",
+      "label": "order.created",
+      "style": "dashed"
+    },
+    {
+      "from": "events",
+      "to": "catalog",
+      "label": "stock",
+      "style": "dashed"
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "title": "Reading this diagram",
+      "text": "Compact is the overview, normal adds two metrics, expanded shows everything. Same JSON, three renders.",
+      "attachTo": "gw"
+    }
+  ],
+  "title": "Dense platform: expanded",
+  "layout": {
+    "detail": "expanded",
+    "notes": "attached"
+  },
+  "glossary": [
+    {
+      "term": "p50 / p99",
+      "meaning": "Median latency, and the latency 99% of requests stay under (the slow tail)."
+    },
+    {
+      "term": "rps",
+      "meaning": "Requests per second."
+    },
+    {
+      "term": "SLO / burn",
+      "meaning": "Reliability target; burn is how fast the error budget is being spent (1.0x = on pace)."
+    },
+    {
+      "term": "PCI",
+      "meaning": "Payment card industry security standard."
+    },
+    {
+      "term": "DLQ",
+      "meaning": "Dead-letter queue for messages that keep failing."
+    },
+    {
+      "term": "RPO",
+      "meaning": "Recovery point objective: maximum data loss accepted in a disaster."
+    },
+    {
+      "term": "T+1",
+      "meaning": "Settlement one business day after the transaction."
+    },
+    {
+      "term": "Saga / outbox",
+      "meaning": "Patterns that keep multi-service operations consistent without distributed transactions."
+    }
+  ]
+}

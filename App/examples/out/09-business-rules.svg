@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2311" height="440" viewBox="0 0 2311 440">
+<defs>
+  <pattern id="bg-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.65" />
+  </pattern>
+  <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(15, 23, 42, 0.08)" />
+  </filter>
+  <marker id="arrow-end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+  </marker>
+</defs>
+<rect width="2311" height="440" fill="#F8FAFC" />
+<rect width="2311" height="440" fill="url(#bg-dots)" />
+<g id="diagram-header">
+  <text x="40" y="64" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Business Rules: Refund Approval</text>
+  <text x="40" y="88" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Architecture view with the rules and SLOs attached as notes</text>
+</g>
+<g id="edge-edge-0">
+  <path d="M 228.0 183.3 L 435.0 183.3" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="300.0" y="186.3" width="63" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="331.5" y="201.3" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">Request</text>
+</g>
+<g id="edge-edge-1">
+  <path d="M 622.0 183.3 L 835.0 183.3" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="694.0" y="186.3" width="69" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="728.5" y="201.3" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">Evaluate</text>
+</g>
+<g id="edge-edge-2">
+  <path d="M 1056.0 199.7 L 1066.0 199.7 L 1066.0 242.0 L 1619.0 242.0 L 1619.0 188.3 L 1681.0 188.3" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="1330.5" y="245.0" width="96" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1378.5" y="260.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">Auto-approve</text>
+</g>
+<g id="edge-edge-3">
+  <path d="M 1056.0 167.0 L 1289.0 167.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-end)" />
+  <rect x="1128.0" y="142.0" width="89" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1172.5" y="157.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">Above limit</text>
+</g>
+<g id="edge-edge-4">
+  <path d="M 1468.0 167.0 L 1681.0 167.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="1540.0" y="142.0" width="69" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1574.5" y="157.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">Approved</text>
+</g>
+<g id="edge-edge-5">
+  <path d="M 1883.0 177.7 L 2083.0 177.7" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="1955.0" y="180.7" width="56" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1983.0" y="195.7" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">Record</text>
+</g>
+<g id="node-customer">
+  <rect x="52" y="144.33333333333331" width="176" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="52" y="144.33333333333331" width="4" height="78" rx="2" fill="#0EA5E9" />
+  <rect x="64" y="165.33333333333331" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(70, 171.33333333333331)" color="#0EA5E9"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 19c.8-3.2 3.4-5 7-5s6.2 1.8 7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="110" y="174.33333333333331" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Customer</text>
+  <text x="110" y="191.33333333333331" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Requests refund</text>
+</g>
+<g id="node-portal">
+  <rect x="435" y="151.33333333333331" width="187" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="435" y="151.33333333333331" width="4" height="64" rx="2" fill="#0EA5E9" />
+  <rect x="447" y="165.33333333333331" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(453, 171.33333333333331)" color="#0EA5E9"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="493" y="187.33333333333331" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Support Portal</text>
+</g>
+<g id="node-rules">
+  <rect x="835" y="134.33333333333331" width="221" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="835" y="134.33333333333331" width="4" height="98" rx="2" fill="#6366F1" />
+  <rect x="847" y="165.33333333333331" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(853, 171.33333333333331)" color="#6366F1"><rect x="4" y="4" width="16" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="14" width="16" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="7" r="1" fill="currentColor"/><circle cx="8" cy="17" r="1" fill="currentColor"/></g>
+  <text x="893" y="162.33333333333331" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Rules Engine</text>
+  <text x="893" y="179.33333333333331" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Limits and fraud score</text>
+  <rect x="893" y="188.33333333333331" width="95" height="18" rx="9" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1" />
+  <text x="900" y="200.83333333333331" font-family="Consolas, JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#C2410C">Deterministic</text>
+</g>
+<g id="node-manual">
+  <rect x="1289" y="128" width="179" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="1289" y="128" width="4" height="78" rx="2" fill="#0EA5E9" />
+  <rect x="1301" y="149" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(1307, 155)" color="#0EA5E9"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 19c.8-3.2 3.4-5 7-5s6.2 1.8 7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="1347" y="158" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Manual Review</text>
+  <text x="1347" y="175" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Finance team</text>
+</g>
+<g id="node-payments">
+  <rect x="1681" y="145.66666666666666" width="202" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="1681" y="145.66666666666666" width="4" height="64" rx="2" fill="#ED7100" />
+  <rect x="1693" y="159.66666666666666" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(1699, 165.66666666666666)" color="#ED7100"><path d="M6 19l5.2-10.5M9 5h3.2l5.8 14h-2.5l-1.9-4.7-3.8 4.7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1739" y="181.66666666666666" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Payments Service</text>
+</g>
+<g id="node-ledger">
+  <rect x="2083" y="138.66666666666666" width="176" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="2083" y="138.66666666666666" width="4" height="78" rx="2" fill="#3B48CC" />
+  <rect x="2095" y="159.66666666666666" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(2101, 165.66666666666666)" color="#3B48CC"><ellipse cx="12" cy="6.5" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" fill="none" stroke="currentColor" stroke-width="1.8"/></g>
+  <text x="2141" y="168.66666666666666" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Ledger</text>
+  <text x="2141" y="185.66666666666666" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Append-only</text>
+</g>
+<g id="note-r1">
+  <rect x="40" y="308" width="280" height="92" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
+  <rect x="40" y="308" width="4" height="92" rx="2" fill="#D97706" />
+  <text x="54" y="328" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350F">BR-01 Auto-approval</text>
+  <text x="54" y="346" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">Refunds up to 100 USD within 30 days</text>
+  <text x="54" y="362" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">of purchase are approved</text>
+  <text x="54" y="378" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">automatically.</text>
+</g>
+<g id="note-r2">
+  <rect x="336" y="308" width="280" height="92" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
+  <rect x="336" y="308" width="4" height="92" rx="2" fill="#D97706" />
+  <text x="350" y="328" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350F">BR-02 Manual review</text>
+  <text x="350" y="346" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">Anything above 100 USD, or with a</text>
+  <text x="350" y="362" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">fraud score over 0.7, requires finance</text>
+  <text x="350" y="378" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">approval.</text>
+</g>
+<g id="note-r3">
+  <rect x="632" y="308" width="280" height="76" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
+  <rect x="632" y="308" width="4" height="76" rx="2" fill="#D97706" />
+  <text x="646" y="328" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350F">SLO</text>
+  <text x="646" y="346" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">Auto-approved refunds reach the ledger</text>
+  <text x="646" y="362" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">in under 5 seconds (p99).</text>
+</g>
+</svg>

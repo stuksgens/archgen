@@ -1,0 +1,27 @@
+{
+  "title": "Business Rules: Refund Approval",
+  "subtitle": "Architecture view with the rules and SLOs attached as notes",
+  "direction": "RIGHT",
+  "theme": "archgen-white",
+  "nodes": [
+    { "id": "customer", "label": "Customer", "sublabel": "Requests refund", "icon": "generic:user" },
+    { "id": "portal", "label": "Support Portal", "icon": "generic:client" },
+    { "id": "rules", "label": "Rules Engine", "sublabel": "Limits and fraud score", "icon": "generic:service", "badge": "Deterministic" },
+    { "id": "manual", "label": "Manual Review", "sublabel": "Finance team", "icon": "generic:user" },
+    { "id": "payments", "label": "Payments Service", "icon": "aws:lambda" },
+    { "id": "ledger", "label": "Ledger", "sublabel": "Append-only", "icon": "aws:rds" }
+  ],
+  "edges": [
+    { "from": "customer", "to": "portal", "label": "Request" },
+    { "from": "portal", "to": "rules", "label": "Evaluate" },
+    { "from": "rules", "to": "payments", "label": "Auto-approve" },
+    { "from": "rules", "to": "manual", "label": "Above limit", "style": "dashed" },
+    { "from": "manual", "to": "payments", "label": "Approved" },
+    { "from": "payments", "to": "ledger", "label": "Record" }
+  ],
+  "notes": [
+    { "id": "r1", "title": "BR-01 Auto-approval", "text": "Refunds up to 100 USD within 30 days of purchase are approved automatically." },
+    { "id": "r2", "title": "BR-02 Manual review", "text": "Anything above 100 USD, or with a fraud score over 0.7, requires finance approval." },
+    { "id": "r3", "title": "SLO", "text": "Auto-approved refunds reach the ledger in under 5 seconds (p99)." }
+  ]
+}

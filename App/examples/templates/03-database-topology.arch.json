@@ -1,0 +1,30 @@
+{
+  "title": "Database Topology: Primary, Replicas and Backups",
+  "subtitle": "Writes go to the primary, reads fan out to replicas, snapshots land in object storage",
+  "direction": "RIGHT",
+  "theme": "archgen-white",
+  "groups": [
+    { "id": "db-cluster", "label": "Database Cluster", "icon": "aws:rds" }
+  ],
+  "nodes": [
+    { "id": "writer", "label": "Write Service", "sublabel": "Orders API", "icon": "generic:service" },
+    { "id": "reader", "label": "Read Service", "sublabel": "Reporting API", "icon": "generic:service" },
+    { "id": "cache", "label": "Query Cache", "sublabel": "Redis", "icon": "generic:cache" },
+    { "id": "primary", "label": "Primary", "sublabel": "PostgreSQL 16", "icon": "aws:rds", "groupId": "db-cluster", "badge": "Writer" },
+    { "id": "replica-a", "label": "Replica A", "sublabel": "us-east-1a", "icon": "aws:rds", "groupId": "db-cluster", "badge": "Reader" },
+    { "id": "replica-b", "label": "Replica B", "sublabel": "us-east-1b", "icon": "aws:rds", "groupId": "db-cluster", "badge": "Reader" },
+    { "id": "backup", "label": "Snapshots", "sublabel": "Daily, 30d retention", "icon": "aws:s3" }
+  ],
+  "edges": [
+    { "from": "writer", "to": "primary", "label": "INSERT / UPDATE" },
+    { "from": "reader", "to": "cache", "label": "Lookup" },
+    { "from": "cache", "to": "replica-a", "label": "Miss", "style": "dashed" },
+    { "from": "cache", "to": "replica-b", "label": "Miss", "style": "dashed" },
+    { "from": "primary", "to": "replica-a", "label": "Async replication", "style": "dashed" },
+    { "from": "primary", "to": "replica-b", "label": "Async replication", "style": "dashed" },
+    { "from": "primary", "to": "backup", "label": "Snapshot" }
+  ],
+  "notes": [
+    { "id": "rpo", "title": "Recovery objectives", "text": "RPO 5 minutes via point-in-time recovery. RTO 15 minutes by promoting a replica." }
+  ]
+}

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="776" height="673" viewBox="0 0 776 673">
+<defs>
+  <pattern id="bg-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.65" />
+  </pattern>
+  <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(15, 23, 42, 0.08)" />
+  </filter>
+  <marker id="arrow-end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+  </marker>
+</defs>
+<rect width="776" height="673" fill="#F8FAFC" />
+<rect width="776" height="673" fill="url(#bg-dots)" />
+<g id="diagram-header">
+  <text x="40" y="64" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Glossary for newcomers</text>
+  <text x="40" y="88" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">The glossary panel explains the jargon; the AI (or you) writes the meanings, ArchGen only draws them</text>
+</g>
+<g id="edge-edge-0">
+  <path d="M 228.0 184.0 L 300.0 184.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+</g>
+<g id="edge-edge-1">
+  <path d="M 476.0 169.3 L 548.0 169.3" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-end)" />
+</g>
+<g id="edge-edge-2">
+  <path d="M 476.0 198.7 L 486.0 198.7 L 486.0 271.3 L 548.0 271.3" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+</g>
+<g id="node-gw">
+  <rect x="52" y="128" width="176" height="112" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="52" y="128" width="4" height="112" rx="2" fill="#E7157B" />
+  <rect x="64" y="142" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(70, 148)" color="#E7157B"><path d="M4 6h4v12H4zM16 6h4v12h-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 12h8M11 9l-3 3 3 3M13 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="110" y="155" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">API Gateway</text>
+  <rect x="110" y="162" width="33" height="18" rx="9" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1" />
+  <text x="117" y="174.5" font-family="Consolas, JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#C2410C">PCI</text>
+  <rect x="110" y="184" width="76" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+  <text x="118" y="196.5" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#3730A3">p99 <tspan font-weight="700">180 ms</tspan></text>
+  <rect x="110" y="206" width="64" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+  <text x="118" y="218.5" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#3730A3">rps <tspan font-weight="700">4.2k</tspan></text>
+</g>
+<g id="node-orders">
+  <rect x="300" y="140" width="176" height="88" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="300" y="140" width="4" height="88" rx="2" fill="#ED7100" />
+  <rect x="312" y="154" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(318, 160)" color="#ED7100"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></g>
+  <text x="358" y="167" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Orders</text>
+  <rect x="358" y="172" width="76" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+  <text x="366" y="184.5" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#3730A3">SLO <tspan font-weight="700">99.95%</tspan></text>
+  <rect x="358" y="194" width="88" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+  <text x="366" y="206.5" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#3730A3">retries <tspan font-weight="700">2.3%</tspan></text>
+</g>
+<g id="node-queue">
+  <rect x="548" y="136.33333333333334" width="176" height="66" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="548" y="136.33333333333334" width="4" height="66" rx="2" fill="#E7157B" />
+  <rect x="560" y="151.33333333333334" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(566, 157.33333333333334)" color="#E7157B"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9v6M11 9v6M15 9v6M18 12h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="606" y="163.33333333333334" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Order queue</text>
+  <rect x="606" y="168.33333333333334" width="46" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+  <text x="614" y="180.83333333333334" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#3730A3">DLQ <tspan font-weight="700">3</tspan></text>
+</g>
+<g id="node-db">
+  <rect x="548" y="238.33333333333331" width="176" height="66" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="548" y="238.33333333333331" width="4" height="66" rx="2" fill="#3B48CC" />
+  <rect x="560" y="253.33333333333331" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(566, 259.3333333333333)" color="#3B48CC"><ellipse cx="12" cy="6.5" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" fill="none" stroke="currentColor" stroke-width="1.8"/></g>
+  <text x="606" y="265.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Ledger DB</text>
+  <rect x="606" y="270.3333333333333" width="46" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+  <text x="614" y="282.8333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#3730A3">RPO <tspan font-weight="700">0</tspan></text>
+</g>
+<g id="glossary">
+  <rect x="40" y="344.3333333333333" width="696" height="288" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  <text x="56" y="368.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#334155">Glossary</text>
+  <circle cx="68" cy="391.3333333333333" r="3.5" fill="#CBD5E1" />
+  <text x="84" y="395.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">p99</text>
+  <text x="84" y="412.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#334155">99% of requests are at least this fast; shows the slow tail, not the average.</text>
+  <circle cx="68" cy="432.3333333333333" r="3.5" fill="#CBD5E1" />
+  <text x="84" y="436.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">rps</text>
+  <text x="84" y="453.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#334155">Requests per second handled right now.</text>
+  <circle cx="68" cy="473.3333333333333" r="3.5" fill="#CBD5E1" />
+  <text x="84" y="477.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">SLO</text>
+  <text x="84" y="494.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#334155">Service level objective: the reliability target the team promises, here 99.95% of requests succeed.</text>
+  <circle cx="68" cy="514.3333333333333" r="3.5" fill="#CBD5E1" />
+  <text x="84" y="518.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">DLQ</text>
+  <text x="84" y="535.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#334155">Dead-letter queue: messages that failed repeatedly and wait for a person to look at them.</text>
+  <circle cx="68" cy="555.3333333333333" r="3.5" fill="#CBD5E1" />
+  <text x="84" y="559.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">RPO</text>
+  <text x="84" y="576.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#334155">Recovery point objective: how much data can be lost in a disaster; 0 means none.</text>
+  <circle cx="68" cy="596.3333333333333" r="3.5" fill="#CBD5E1" />
+  <text x="84" y="600.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">PCI</text>
+  <text x="84" y="617.3333333333333" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#334155">Payment card industry security standard that this component must follow.</text>
+</g>
+</svg>

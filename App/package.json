@@ -1,0 +1,35 @@
+{
+  "name": "archgen",
+  "version": "0.1.0",
+  "description": "Local-first deterministic architecture diagram generator (CLI + MCP) for AI coding agents.",
+  "type": "module",
+  "bin": {
+    "archgen": "./src/cli/index.ts"
+  },
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "bun": ">=1.3.0"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "licenses:generate": "bun run scripts/generate-licenses.ts",
+    "readme:assets": "bun run scripts/build-readme-assets.ts",
+    "examples:build": "bun run scripts/build-examples.ts",
+    "build": "bun build ./src/cli/index.ts --compile --external web-worker --outfile dist/archgen",
+    "build:portable": "bun run scripts/release/portable.ts",
+    "test:smoke": "bun run scripts/release/smoke.ts",
+    "release:manifests": "bun run scripts/release/generate-manifests.ts dist/release OWNER/REPO OWNER"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "elkjs": "^0.12.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}

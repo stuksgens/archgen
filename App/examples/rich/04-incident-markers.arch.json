@@ -1,0 +1,26 @@
+{
+  "title": "Checkout incident map (markers + legend)",
+  "subtitle": "Numbered markers point at the suspects; the legend carries the full text",
+  "direction": "RIGHT",
+  "theme": "archgen-white",
+  "layout": { "detail": "normal", "notes": "markers" },
+  "nodes": [
+    { "id": "cdn", "label": "CDN", "icon": "aws:cloudfront" },
+    { "id": "api", "label": "Checkout API", "icon": "aws:api-gateway", "values": [{ "label": "5xx", "value": "7.4%" }, { "label": "p99", "value": "4.1 s" }] },
+    { "id": "pay", "label": "Payments", "sublabel": "Third-party PSP client", "icon": "generic:external", "values": [{ "label": "timeouts", "value": "31%" }] },
+    { "id": "queue", "label": "Order queue", "icon": "aws:sqs", "values": [{ "label": "depth", "value": "48k" }] },
+    { "id": "db", "label": "Orders DB", "icon": "aws:rds", "values": [{ "label": "CPU", "value": "92%" }] }
+  ],
+  "edges": [
+    { "from": "cdn", "to": "api" },
+    { "from": "api", "to": "pay", "label": "charge" },
+    { "from": "api", "to": "queue", "style": "dashed" },
+    { "from": "queue", "to": "db" }
+  ],
+  "notes": [
+    { "id": "m1", "title": "Likely cause", "text": "The PSP client retries without backoff, multiplying load on the provider during its brown-out.", "attachTo": "pay" },
+    { "id": "m2", "title": "Knock-on effect", "text": "Queue consumers slow down because every order waits for a payment that never completes.", "attachTo": "queue" },
+    { "id": "m3", "title": "Mitigation", "text": "Enable the circuit breaker flag and shed 30% of traffic at the edge until the provider recovers.", "attachTo": "api" },
+    { "id": "m4", "text": "Timeline and owners are tracked in the incident channel, not in this diagram." }
+  ]
+}

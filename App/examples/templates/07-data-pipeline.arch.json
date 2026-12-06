@@ -1,0 +1,31 @@
+{
+  "title": "Batch and Streaming Data Pipeline",
+  "subtitle": "Sources land raw, get cleaned and modelled, then served to dashboards",
+  "direction": "RIGHT",
+  "theme": "archgen-white",
+  "groups": [
+    { "id": "lake", "label": "Data Lake", "icon": "aws:s3" }
+  ],
+  "nodes": [
+    { "id": "app-events", "label": "App Events", "sublabel": "Streaming", "icon": "generic:queue" },
+    { "id": "crm", "label": "CRM Export", "sublabel": "Nightly CSV", "icon": "generic:external" },
+    { "id": "ingest", "label": "Ingest", "sublabel": "Validate + tag", "icon": "aws:lambda" },
+    { "id": "raw", "label": "Raw Zone", "sublabel": "Immutable", "icon": "aws:s3", "groupId": "lake" },
+    { "id": "curated", "label": "Curated Zone", "sublabel": "Parquet", "icon": "aws:s3", "groupId": "lake" },
+    { "id": "transform", "label": "Transform Jobs", "sublabel": "Spark on containers", "icon": "aws:ecs", "badge": "Hourly" },
+    { "id": "warehouse", "label": "Warehouse", "sublabel": "Star schema", "icon": "aws:rds" },
+    { "id": "bi", "label": "Dashboards", "sublabel": "BI tool", "icon": "generic:client" }
+  ],
+  "edges": [
+    { "from": "app-events", "to": "ingest" },
+    { "from": "crm", "to": "ingest" },
+    { "from": "ingest", "to": "raw", "label": "Write" },
+    { "from": "raw", "to": "transform", "label": "Read" },
+    { "from": "transform", "to": "curated", "label": "Write" },
+    { "from": "curated", "to": "warehouse", "label": "Load" },
+    { "from": "warehouse", "to": "bi", "label": "Query" }
+  ],
+  "notes": [
+    { "id": "gov", "title": "Data governance", "text": "PII columns are hashed before the curated zone. Raw data is kept for 13 months." }
+  ]
+}

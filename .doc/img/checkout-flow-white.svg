@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="442" viewBox="0 0 1800 442">
+<defs>
+  <pattern id="bg-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.65" />
+  </pattern>
+  <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(15, 23, 42, 0.08)" />
+  </filter>
+  <marker id="arrow-end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+  </marker>
+</defs>
+<rect width="1800" height="442" fill="#F8FAFC" />
+<rect width="1800" height="442" fill="url(#bg-dots)" />
+<g id="diagram-header">
+  <text x="40" y="64" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Checkout Flow</text>
+  <text x="40" y="88" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Orders are accepted synchronously; payments settle asynchronously</text>
+</g>
+<g id="group-backend">
+  <rect x="426" y="128" width="1322" height="262" rx="12" fill="rgba(255, 255, 255, 0.72)" stroke="#8C4FFF" stroke-width="1.6" />
+  <rect x="438" y="138" width="97" height="24" rx="6" fill="#EFF6FF" />
+  <g transform="translate(444, 141) scale(0.75)" color="#8C4FFF"><path d="M7 17h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.2 3.8 3.8 0 0 0 7 17z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="9.5" y="12" width="5" height="3.5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.5"/></g>
+  <text x="470" y="154" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">Backend</text>
+</g>
+<g id="edge-edge-0">
+  <path d="M 228.0 224.0 L 450.0 224.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="300.0" y="227.0" width="49" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="324.5" y="242.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">HTTPS</text>
+</g>
+<g id="edge-edge-1">
+  <path d="M 626.0 224.0 L 794.0 224.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="682.0" y="227.0" width="56" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="710.0" y="242.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">Invoke</text>
+</g>
+<g id="edge-edge-2">
+  <path d="M 981.0 211.0 L 1175.0 211.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="1037.0" y="186.0" width="82" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1078.0" y="201.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">Save order</text>
+</g>
+<g id="edge-edge-3">
+  <path d="M 981.0 237.0 L 991.0 237.0 L 991.0 317.0 L 1175.0 317.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-end)" />
+  <rect x="1046.5" y="320.0" width="63" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1078.0" y="335.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">Enqueue</text>
+</g>
+<g id="edge-edge-4">
+  <path d="M 1362.0 317.0 L 1537.0 317.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-end)" />
+  <rect x="1418.0" y="320.0" width="63" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1449.5" y="335.0" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">Trigger</text>
+</g>
+<g id="node-api">
+  <rect x="450" y="175" width="176" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="450" y="175" width="4" height="98" rx="2" fill="#E7157B" />
+  <rect x="462" y="206" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(468, 212)" color="#E7157B"><path d="M4 6h4v12H4zM16 6h4v12h-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 12h8M11 9l-3 3 3 3M13 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="508" y="203" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">API Gateway</text>
+  <text x="508" y="220" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">REST</text>
+  <rect x="508" y="229" width="89" height="18" rx="9" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1" />
+  <text x="515" y="241.5" font-family="Consolas, JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#C2410C">Rate Limited</text>
+</g>
+<g id="node-orders">
+  <rect x="794" y="185" width="187" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="794" y="185" width="4" height="78" rx="2" fill="#ED7100" />
+  <rect x="806" y="206" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(812, 212)" color="#ED7100"><path d="M6 19l5.2-10.5M9 5h3.2l5.8 14h-2.5l-1.9-4.7-3.8 4.7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="852" y="215" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Orders Service</text>
+  <text x="852" y="232" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Node.js</text>
+</g>
+<g id="node-db">
+  <rect x="1175" y="172" width="176" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="1175" y="172" width="4" height="78" rx="2" fill="#3B48CC" />
+  <rect x="1187" y="193" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(1193, 199)" color="#3B48CC"><ellipse cx="12" cy="6" rx="7" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 10l-3 4h2.5l-1 4 3.5-4.5h-2.5z" fill="currentColor"/></g>
+  <text x="1233" y="202" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Orders DB</text>
+  <text x="1233" y="219" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">DynamoDB</text>
+</g>
+<g id="node-queue">
+  <rect x="1175" y="278" width="187" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="1175" y="278" width="4" height="78" rx="2" fill="#E7157B" />
+  <rect x="1187" y="299" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(1193, 305)" color="#E7157B"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9v6M11 9v6M15 9v6M18 12h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="1233" y="308" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Payments Queue</text>
+  <text x="1233" y="325" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">FIFO + DLQ</text>
+</g>
+<g id="node-worker">
+  <rect x="1537" y="268" width="187" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="1537" y="268" width="4" height="98" rx="2" fill="#ED7100" />
+  <rect x="1549" y="299" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(1555, 305)" color="#ED7100"><path d="M6 19l5.2-10.5M9 5h3.2l5.8 14h-2.5l-1.9-4.7-3.8 4.7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1595" y="296" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Payment Worker</text>
+  <text x="1595" y="313" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Idempotent</text>
+  <rect x="1595" y="322" width="76" height="18" rx="9" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1" />
+  <text x="1602" y="334.5" font-family="Consolas, JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#C2410C">Retries x3</text>
+</g>
+<g id="node-app">
+  <rect x="52" y="185" width="176" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#card-shadow)" />
+  <rect x="52" y="185" width="4" height="78" rx="2" fill="#0EA5E9" />
+  <rect x="64" y="206" width="36" height="36" rx="8" fill="#F1F5F9" />
+  <g transform="translate(70, 212)" color="#0EA5E9"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="110" y="215" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Web App</text>
+  <text x="110" y="232" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">React</text>
+</g>
+</svg>

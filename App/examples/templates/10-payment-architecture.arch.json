@@ -1,0 +1,100 @@
+{
+  "title": "AWS Serverless Payment Architecture",
+  "subtitle": "Event-driven checkout flow with idempotent processing and dead-letter resilience",
+  "direction": "RIGHT",
+  "theme": "aws-dark",
+  "groups": [
+    { "id": "edge-layer", "label": "Edge & Auth", "icon": "aws:cloudfront" },
+    { "id": "vpc", "label": "AWS VPC (us-east-1)", "icon": "aws:vpc" },
+    { "id": "private-subnet", "label": "Private Application Subnet", "parentId": "vpc" }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Web & Mobile App",
+      "sublabel": "React / Native",
+      "icon": "generic:client"
+    },
+    {
+      "id": "cdn",
+      "label": "CloudFront CDN",
+      "sublabel": "WAF + TLS 1.3",
+      "icon": "aws:cloudfront",
+      "groupId": "edge-layer"
+    },
+    {
+      "id": "auth",
+      "label": "Amazon Cognito",
+      "sublabel": "JWT / OAuth2",
+      "icon": "aws:cognito",
+      "groupId": "edge-layer"
+    },
+    {
+      "id": "apigw",
+      "label": "API Gateway",
+      "sublabel": "REST v2",
+      "icon": "aws:api-gateway",
+      "groupId": "vpc",
+      "badge": "Rate Limited"
+    },
+    {
+      "id": "checkout-fn",
+      "label": "Checkout Lambda",
+      "sublabel": "Node.js 22 ARM64",
+      "icon": "aws:lambda",
+      "groupId": "private-subnet",
+      "badge": "Idempotent"
+    },
+    {
+      "id": "queue",
+      "label": "Payments Queue",
+      "sublabel": "FIFO + DLQ",
+      "icon": "aws:sqs",
+      "groupId": "private-subnet"
+    },
+    {
+      "id": "settlement-fn",
+      "label": "Settlement Worker",
+      "sublabel": "Batch Size 10",
+      "icon": "aws:lambda",
+      "groupId": "private-subnet"
+    },
+    {
+      "id": "ledger",
+      "label": "Orders DynamoDB",
+      "sublabel": "On-Demand + PITR",
+      "icon": "aws:dynamodb",
+      "groupId": "private-subnet"
+    },
+    {
+      "id": "psp",
+      "label": "External PSP",
+      "sublabel": "Stripe / Adyen",
+      "icon": "generic:external"
+    }
+  ],
+  "edges": [
+    { "from": "client", "to": "cdn", "label": "HTTPS" },
+    { "from": "cdn", "to": "auth", "label": "Validate JWT", "style": "dashed" },
+    { "from": "cdn", "to": "apigw", "label": "POST /pay" },
+    { "from": "apigw", "to": "checkout-fn", "label": "Invoke" },
+    { "from": "checkout-fn", "to": "ledger", "label": "Reserve Order" },
+    { "from": "checkout-fn", "to": "queue", "label": "Enqueue Tx", "style": "dashed" },
+    { "from": "queue", "to": "settlement-fn", "label": "Trigger" },
+    { "from": "settlement-fn", "to": "psp", "label": "Charge Card" },
+    { "from": "settlement-fn", "to": "ledger", "label": "Mark Settled" }
+  ],
+  "notes": [
+    {
+      "id": "note-idempotency",
+      "title": "Business Rule: Idempotency",
+      "text": "Every checkout call requires an Idempotency-Key header stored in DynamoDB with a 24h TTL to prevent double charges."
+    },
+    {
+      "id": "note-slo",
+      "title": "Performance SLO",
+      "text": "Synchronous checkout acceptance stays under 180ms p99 by offloading PSP settlement to SQS FIFO."
+    }
+  ]
+}
+

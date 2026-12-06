@@ -1,0 +1,40 @@
+{
+  "title": "Microservices with SLOs",
+  "subtitle": "Same platform as template 06, now with live numbers, design notes and an on-call hint",
+  "direction": "RIGHT",
+  "theme": "archgen-white",
+  "layout": { "detail": "normal", "notes": "attached" },
+  "groups": [
+    { "id": "edge", "label": "Edge & Identity", "icon": "aws:cloudfront" },
+    { "id": "services", "label": "Services (ECS)", "icon": "aws:ecs" },
+    { "id": "stores", "label": "Data Stores", "icon": "aws:rds" }
+  ],
+  "nodes": [
+    { "id": "web", "label": "Web & Mobile", "icon": "generic:client" },
+    { "id": "gw", "label": "API Gateway", "icon": "aws:api-gateway", "groupId": "edge", "badge": "Rate limited",
+      "values": [{ "label": "p99", "value": "120 ms" }, { "label": "rps", "value": "6.1k" }] },
+    { "id": "orders", "label": "Orders", "sublabel": "Checkout and fulfilment", "icon": "aws:ecs", "groupId": "services",
+      "values": [{ "label": "p99", "value": "240 ms" }, { "label": "SLO", "value": "99.95%" }],
+      "points": ["Idempotent by request key", "Retries x3 with jitter"] },
+    { "id": "catalog", "label": "Catalog", "icon": "aws:ecs", "groupId": "services",
+      "values": [{ "label": "p99", "value": "80 ms" }, { "label": "cache hit", "value": "94%" }] },
+    { "id": "orders-db", "label": "Orders DB", "sublabel": "DynamoDB", "icon": "aws:dynamodb", "groupId": "stores",
+      "values": [{ "label": "size", "value": "1.2 TB" }] },
+    { "id": "catalog-db", "label": "Catalog DB", "sublabel": "PostgreSQL", "icon": "aws:rds", "groupId": "stores",
+      "values": [{ "label": "replicas", "value": "3" }] },
+    { "id": "bus", "label": "Event Bus", "icon": "aws:eventbridge" }
+  ],
+  "edges": [
+    { "from": "web", "to": "gw", "label": "HTTPS" },
+    { "from": "gw", "to": "orders" },
+    { "from": "gw", "to": "catalog" },
+    { "from": "orders", "to": "orders-db" },
+    { "from": "catalog", "to": "catalog-db" },
+    { "from": "orders", "to": "bus", "label": "order.created", "style": "dashed" }
+  ],
+  "notes": [
+    { "id": "n-db", "title": "Why DynamoDB", "text": "Orders are key-addressed and spiky; on-demand capacity removes capacity planning.", "attachTo": "orders-db" },
+    { "id": "n-edge", "title": "Edge group", "text": "Everything here is public; WAF rules live in the platform repo.", "attachTo": "edge" },
+    { "id": "n-oncall", "title": "On-call", "text": "Page the owning team if the Orders SLO burns 2% of its budget in an hour." }
+  ]
+}
