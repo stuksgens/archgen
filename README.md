@@ -101,3 +101,8 @@ AWS, Amazon Web Services and all other product names and logos are trademarks of
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
+
+## Documentation in Portuguese
+
+Portuguese version available at [README.pt-br.md](./README.pt-br.md).
+
