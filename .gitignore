@@ -97,3 +97,7 @@ ehthumbs.db
 Desktop.ini
 desktop.ini
 
+
+# ArchGen local store (runtime data, history, etc.)
+.archgen/*
+!.archgen/themes
